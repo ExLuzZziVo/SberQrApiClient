@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="../CoreLib/CoreLib.CORE.Extensions.Json/CoreLib.CORE.Extensions.Json.csproj" />
+  <Project Path="../CoreLib/CoreLib.CORE/CoreLib.CORE.csproj" />
+  <Project Path="SberQrApiClient/SberQrApiClient.csproj" />
+</Solution>

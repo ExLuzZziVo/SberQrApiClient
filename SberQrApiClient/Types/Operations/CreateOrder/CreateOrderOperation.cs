@@ -13,6 +13,7 @@ using CoreLib.CORE.Helpers.ObjectHelpers;
 using CoreLib.CORE.Helpers.StringHelpers;
 using CoreLib.CORE.Helpers.ValidationHelpers.Attributes;
 using CoreLib.CORE.Resources;
+using SberQrApiClient.Helpers;
 using SberQrApiClient.Resources;
 using SberQrApiClient.Types.Common;
 using SberQrApiClient.Types.Converters;
@@ -40,11 +41,11 @@ namespace SberQrApiClient.Types.Operations.CreateOrder
             "https://api.sberbank.ru/qr/order.create")
         {
             if (orderNumber.IsNullOrEmptyOrWhiteSpace() || orderNumber.Length > 36 ||
-                !Regex.IsMatch(orderNumber, @"^[A-Za-z0-9_\\-]*$"))
+                !RegularExpressions.IdRegexInstance.IsMatch(orderNumber))
             {
                 throw new ArgumentException(
                     string.Format(
-                        ValidationStrings.ResourceManager.GetString("StringFormatError"),
+                        ValidationStrings.StringFormatError,
                         GetType().GetProperty(nameof(OrderNumber)).GetPropertyDisplayName()),
                     nameof(orderNumber));
             }
@@ -52,26 +53,26 @@ namespace SberQrApiClient.Types.Operations.CreateOrder
             if (!amount.IsInRange(0.01m, 9999999999999.99m))
             {
                 throw new ArgumentOutOfRangeException(nameof(amount),
-                    string.Format(ValidationStrings.ResourceManager.GetString("DigitRangeValuesError"),
+                    string.Format(ValidationStrings.DigitRangeValuesError,
                         GetType().GetProperty(nameof(Amount)).GetPropertyDisplayName(), 0.01, 9999999999999.99));
             }
 
             if (!merchantId.IsNullOrEmptyOrWhiteSpace() && (merchantId.Length != 8 ||
-                                                            !Regex.IsMatch(merchantId, @"^[A-Za-z0-9_\\-]{8}$")))
+                                                            !RegularExpressions.MerchantIdRegexInstance.IsMatch(merchantId)))
             {
                 throw new ArgumentException(
                     string.Format(
-                        ValidationStrings.ResourceManager.GetString("StringFormatError"),
+                        ValidationStrings.StringFormatError,
                         GetType().GetProperty(nameof(MerchantId)).GetPropertyDisplayName()),
                     nameof(merchantId));
             }
 
             if (!idQr.IsNullOrEmptyOrWhiteSpace() && (idQr.Length > 20 ||
-                                                      !Regex.IsMatch(idQr, @"^[A-Za-z0-9_\\-]*$")))
+                                                      !RegularExpressions.IdRegexInstance.IsMatch(idQr)))
             {
                 throw new ArgumentException(
                     string.Format(
-                        ValidationStrings.ResourceManager.GetString("StringFormatError"),
+                        ValidationStrings.StringFormatError,
                         GetType().GetProperty(nameof(IdQr)).GetPropertyDisplayName()),
                     nameof(idQr));
             }
@@ -96,7 +97,7 @@ namespace SberQrApiClient.Types.Operations.CreateOrder
         [Required(ErrorMessageResourceType = typeof(ValidationStrings), ErrorMessageResourceName = "RequiredError")]
         [MaxLength(8, ErrorMessageResourceType = typeof(ValidationStrings),
             ErrorMessageResourceName = "StringMaxLengthError")]
-        [RegularExpression(@"^[A-Za-z0-9_\\-]{8}$", ErrorMessageResourceType = typeof(ValidationStrings),
+        [RegularExpression(RegularExpressions.MerchantIdExpression, ErrorMessageResourceType = typeof(ValidationStrings),
             ErrorMessageResourceName = "StringFormatError")]
         public string MerchantId { get; private set; }
 
@@ -113,7 +114,7 @@ namespace SberQrApiClient.Types.Operations.CreateOrder
         [Required(ErrorMessageResourceType = typeof(ValidationStrings), ErrorMessageResourceName = "RequiredError")]
         [MaxLength(36, ErrorMessageResourceType = typeof(ValidationStrings),
             ErrorMessageResourceName = "StringMaxLengthError")]
-        [RegularExpression(@"^[A-Za-z0-9_\\-]*$", ErrorMessageResourceType = typeof(ValidationStrings),
+        [RegularExpression(RegularExpressions.IdExpression, ErrorMessageResourceType = typeof(ValidationStrings),
             ErrorMessageResourceName = "StringFormatError")]
         public string OrderNumber { get; }
 
@@ -159,7 +160,7 @@ namespace SberQrApiClient.Types.Operations.CreateOrder
         [Required(ErrorMessageResourceType = typeof(ValidationStrings), ErrorMessageResourceName = "RequiredError")]
         [MaxLength(36, ErrorMessageResourceType = typeof(ValidationStrings),
             ErrorMessageResourceName = "StringMaxLengthError")]
-        [RegularExpression(@"^[A-Za-z0-9_\\-]*$", ErrorMessageResourceType = typeof(ValidationStrings),
+        [RegularExpression(RegularExpressions.IdExpression, ErrorMessageResourceType = typeof(ValidationStrings),
             ErrorMessageResourceName = "StringFormatError")]
         public string IdQr { get; private set; }
 
@@ -247,8 +248,8 @@ namespace SberQrApiClient.Types.Operations.CreateOrder
             else if (orderPositionsSum != Amount)
             {
                 yield return new ValidationResult(
-                    ErrorStrings.ResourceManager.GetString("OrderPositionsSumNotEqualsAmountError"),
-                    new[] { nameof(Amount) });
+                    ErrorStrings.OrderPositionsSumNotEqualsAmountError,
+                    [nameof(Amount)]);
             }
         }
 

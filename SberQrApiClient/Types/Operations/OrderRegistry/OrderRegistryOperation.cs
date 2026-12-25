@@ -11,6 +11,7 @@ using CoreLib.CORE.Helpers.ObjectHelpers;
 using CoreLib.CORE.Helpers.StringHelpers;
 using CoreLib.CORE.Helpers.ValidationHelpers.Attributes;
 using CoreLib.CORE.Resources;
+using SberQrApiClient.Helpers;
 using SberQrApiClient.Types.Enums;
 using SberQrApiClient.Types.Interfaces;
 
@@ -37,17 +38,17 @@ namespace SberQrApiClient.Types.Operations.OrderRegistry
             if (startPeriod > endPeriod)
             {
                 throw new ArgumentOutOfRangeException(nameof(endPeriod), string.Format(
-                    ValidationStrings.ResourceManager.GetString("CompareToGreaterThanOrEqualError"),
+                    ValidationStrings.CompareToGreaterThanOrEqualError,
                     GetType().GetProperty(nameof(EndPeriod)).GetPropertyDisplayName(),
                     GetType().GetProperty(nameof(StartPeriod)).GetPropertyDisplayName()));
             }
 
             if (!idQr.IsNullOrEmptyOrWhiteSpace() && (idQr.Length > 20 ||
-                                                      !Regex.IsMatch(idQr, @"^[A-Za-z0-9_\\-]*$")))
+                                                      !RegularExpressions.IdRegexInstance.IsMatch(idQr)))
             {
                 throw new ArgumentException(
                     string.Format(
-                        ValidationStrings.ResourceManager.GetString("StringFormatError"),
+                        ValidationStrings.StringFormatError,
                         GetType().GetProperty(nameof(IdQr)).GetPropertyDisplayName()),
                     nameof(idQr));
             }
@@ -105,7 +106,7 @@ namespace SberQrApiClient.Types.Operations.OrderRegistry
         [Required(ErrorMessageResourceType = typeof(ValidationStrings), ErrorMessageResourceName = "RequiredError")]
         [MaxLength(36, ErrorMessageResourceType = typeof(ValidationStrings),
             ErrorMessageResourceName = "StringMaxLengthError")]
-        [RegularExpression(@"^[A-Za-z0-9_\\-]*$", ErrorMessageResourceType = typeof(ValidationStrings),
+        [RegularExpression(RegularExpressions.IdExpression, ErrorMessageResourceType = typeof(ValidationStrings),
             ErrorMessageResourceName = "StringFormatError")]
         public string IdQr { get; private set; }
 

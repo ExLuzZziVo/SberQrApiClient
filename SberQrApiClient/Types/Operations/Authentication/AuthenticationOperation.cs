@@ -33,7 +33,7 @@ namespace SberQrApiClient.Types.Operations.Authentication
             {
                 throw new ArgumentException(
                     string.Format(
-                        ValidationStrings.ResourceManager.GetString("StringFormatError"),
+                        ValidationStrings.StringFormatError,
                         GetType().GetProperty(nameof(Scope)).GetPropertyDisplayName()),
                     nameof(scope));
             }
@@ -65,14 +65,13 @@ namespace SberQrApiClient.Types.Operations.Authentication
 
             if (apiSettings.ApiHost.IsNullOrEmptyOrWhiteSpace())
             {
-                throw new InvalidOperationException(
-                    ErrorStrings.ResourceManager.GetString("NoApiHostInApiSettingsError"));
+                throw new InvalidOperationException(ErrorStrings.NoApiHostInApiSettingsError);
             }
 
             if (apiSettings.ClientId.IsNullOrEmptyOrWhiteSpace() ||
                 apiSettings.ClientSecret.IsNullOrEmptyOrWhiteSpace())
             {
-                throw new ValidationException(ErrorStrings.ResourceManager.GetString("NoClientDataApiSettingsError"));
+                throw new ValidationException(ErrorStrings.NoClientDataApiSettingsError);
             }
 
             var dataToSend = new Dictionary<string, string>
@@ -104,7 +103,7 @@ namespace SberQrApiClient.Types.Operations.Authentication
                     if (!response.IsSuccessStatusCode)
                     {
                         throw new InvalidOperationException(string.Format(
-                            ErrorStrings.ResourceManager.GetString("ApiRequestError"), responseResult));
+                            ErrorStrings.ApiRequestError, responseResult));
                     }
                 }
             }

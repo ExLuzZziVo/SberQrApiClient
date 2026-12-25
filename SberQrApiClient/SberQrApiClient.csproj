@@ -1,17 +1,17 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<TargetFrameworks>netstandard2.0;netstandard2.1;</TargetFrameworks>
+		<TargetFramework>netstandard2.0</TargetFramework>
 		<AssemblyName>SberQrApiClient</AssemblyName>
 		<RootNamespace>SberQrApiClient</RootNamespace>
 		<PackageId>SberQrApiClient</PackageId>
-		<VersionPrefix>1.0.3</VersionPrefix>
+		<VersionPrefix>1.0.4</VersionPrefix>
 		<Authors>Khatin S.A.</Authors>
 		<Description>Библиотека для работы с QR.API ПАО «Сбербанк»</Description>
 		<PackageProjectUrl>https://github.com/ExLuzZziVo/SberQrApiClient</PackageProjectUrl>
 		<RepositoryUrl>https://github.com/ExLuzZziVo/SberQrApiClient</RepositoryUrl>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
-		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+		<GeneratePackageOnBuild Condition="'$(Configuration)' == 'Release'">true</GeneratePackageOnBuild>
 		<PackageTags>QR.API;sberbank api;sberbank;sber;sberqr;sber qr;сбербанк;сбер</PackageTags>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 	</PropertyGroup>
@@ -22,7 +22,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="System.Text.Json" Version="8.0.5"/>
+		<PackageReference Include="System.Text.Json" Version="10.0.16"/>
 		<PackageReference Include="System.ComponentModel.Annotations" Version="5.0.0"/>
 	</ItemGroup>
 

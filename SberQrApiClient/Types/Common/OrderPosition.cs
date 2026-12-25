@@ -27,7 +27,7 @@ namespace SberQrApiClient.Types.Common
             {
                 throw new ArgumentException(
                     string.Format(
-                        ValidationStrings.ResourceManager.GetString("StringFormatError"),
+                        ValidationStrings.StringFormatError,
                         GetType().GetProperty(nameof(Name)).GetPropertyDisplayName()),
                     nameof(name));
             }

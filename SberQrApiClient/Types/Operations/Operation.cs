@@ -106,8 +106,7 @@ namespace SberQrApiClient.Types.Operations
 
             if (certificate == null)
             {
-                throw new ValidationException(
-                    ErrorStrings.ResourceManager.GetString("NoCertificateInApiSettingsError"));
+                throw new ValidationException(ErrorStrings.NoCertificateInApiSettingsError);
             }
 
             using (var handler = new HttpClientHandler())
@@ -143,8 +142,7 @@ namespace SberQrApiClient.Types.Operations
 
             if (apiSettings.ApiHost.IsNullOrEmptyOrWhiteSpace())
             {
-                throw new InvalidOperationException(
-                    ErrorStrings.ResourceManager.GetString("NoApiHostInApiSettingsError"));
+                throw new InvalidOperationException(ErrorStrings.NoApiHostInApiSettingsError);
             }
 
             var validationResults = new List<ValidationResult>(32);
@@ -183,7 +181,7 @@ namespace SberQrApiClient.Types.Operations
                     if (!response.IsSuccessStatusCode)
                     {
                         throw new InvalidOperationException(string.Format(
-                            ErrorStrings.ResourceManager.GetString("ApiRequestError"), responseResult));
+                            ErrorStrings.ApiRequestError, responseResult));
                     }
                 }
             }

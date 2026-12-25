@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using CoreLib.CORE.Helpers.ObjectHelpers;
 using CoreLib.CORE.Helpers.StringHelpers;
 using CoreLib.CORE.Resources;
+using SberQrApiClient.Helpers;
 using SberQrApiClient.Types.Interfaces;
 
 #endregion
@@ -29,21 +30,21 @@ namespace SberQrApiClient.Types.Operations.OrderStatus
             "https://api.sberbank.ru/qr/order.status")
         {
             if (orderNumber.IsNullOrEmptyOrWhiteSpace() || orderNumber.Length > 36 ||
-                !Regex.IsMatch(orderNumber, @"^[A-Za-z0-9_\\-]*$"))
+                !RegularExpressions.IdRegexInstance.IsMatch(orderNumber))
             {
                 throw new ArgumentException(
                     string.Format(
-                        ValidationStrings.ResourceManager.GetString("StringFormatError"),
+                        ValidationStrings.StringFormatError,
                         GetType().GetProperty(nameof(OrderNumber)).GetPropertyDisplayName()),
                     nameof(orderNumber));
             }
 
             if (!terminalId.IsNullOrEmptyOrWhiteSpace() && (terminalId.Length > 8 ||
-                                                            !Regex.IsMatch(terminalId, @"^[A-Za-z0-9_\\-]*$")))
+                                                            !RegularExpressions.IdRegexInstance.IsMatch(terminalId)))
             {
                 throw new ArgumentException(
                     string.Format(
-                        ValidationStrings.ResourceManager.GetString("StringFormatError"),
+                        ValidationStrings.StringFormatError,
                         GetType().GetProperty(nameof(TerminalId)).GetPropertyDisplayName()),
                     nameof(terminalId));
             }
@@ -63,7 +64,7 @@ namespace SberQrApiClient.Types.Operations.OrderStatus
         [JsonPropertyName("order_id")]
         [MaxLength(36, ErrorMessageResourceType = typeof(ValidationStrings),
             ErrorMessageResourceName = "StringMaxLengthError")]
-        [RegularExpression(@"^[A-Za-z0-9_\\-]*$", ErrorMessageResourceType = typeof(ValidationStrings),
+        [RegularExpression(RegularExpressions.IdExpression, ErrorMessageResourceType = typeof(ValidationStrings),
             ErrorMessageResourceName = "StringFormatError")]
         public string OrderId { get; set; }
 
@@ -80,7 +81,7 @@ namespace SberQrApiClient.Types.Operations.OrderStatus
         [Required(ErrorMessageResourceType = typeof(ValidationStrings), ErrorMessageResourceName = "RequiredError")]
         [MaxLength(8, ErrorMessageResourceType = typeof(ValidationStrings),
             ErrorMessageResourceName = "StringMaxLengthError")]
-        [RegularExpression(@"^[A-Za-z0-9_\\-]*$", ErrorMessageResourceType = typeof(ValidationStrings),
+        [RegularExpression(RegularExpressions.IdExpression, ErrorMessageResourceType = typeof(ValidationStrings),
             ErrorMessageResourceName = "StringFormatError")]
         public string TerminalId { get; private set; }
 
@@ -97,7 +98,7 @@ namespace SberQrApiClient.Types.Operations.OrderStatus
         [Required(ErrorMessageResourceType = typeof(ValidationStrings), ErrorMessageResourceName = "RequiredError")]
         [MaxLength(36, ErrorMessageResourceType = typeof(ValidationStrings),
             ErrorMessageResourceName = "StringMaxLengthError")]
-        [RegularExpression(@"^[A-Za-z0-9_\\-]*$", ErrorMessageResourceType = typeof(ValidationStrings),
+        [RegularExpression(RegularExpressions.IdExpression, ErrorMessageResourceType = typeof(ValidationStrings),
             ErrorMessageResourceName = "StringFormatError")]
         public string OrderNumber { get; }
 

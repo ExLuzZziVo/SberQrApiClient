@@ -7,6 +7,7 @@ using System.Text.RegularExpressions;
 using CoreLib.CORE.Helpers.ObjectHelpers;
 using CoreLib.CORE.Helpers.StringHelpers;
 using CoreLib.CORE.Resources;
+using SberQrApiClient.Helpers;
 
 #endregion
 
@@ -31,11 +32,11 @@ namespace SberQrApiClient.Types.Operations.CancelOrder
             "https://api.sberbank.ru/qr/order.revoke")
         {
             if (orderId.IsNullOrEmptyOrWhiteSpace() || orderId.Length > 36 ||
-                !Regex.IsMatch(orderId, @"^[A-Za-z0-9_\\-]*$"))
+                !RegularExpressions.IdRegexInstance.IsMatch(orderId))
             {
                 throw new ArgumentException(
                     string.Format(
-                        ValidationStrings.ResourceManager.GetString("StringFormatError"),
+                        ValidationStrings.StringFormatError,
                         GetType().GetProperty(nameof(OrderId)).GetPropertyDisplayName()),
                     nameof(orderId));
             }
@@ -56,7 +57,7 @@ namespace SberQrApiClient.Types.Operations.CancelOrder
         [Required(ErrorMessageResourceType = typeof(ValidationStrings), ErrorMessageResourceName = "RequiredError")]
         [MaxLength(36, ErrorMessageResourceType = typeof(ValidationStrings),
             ErrorMessageResourceName = "StringMaxLengthError")]
-        [RegularExpression(@"^[A-Za-z0-9_\\-]*$", ErrorMessageResourceType = typeof(ValidationStrings),
+        [RegularExpression(RegularExpressions.IdExpression, ErrorMessageResourceType = typeof(ValidationStrings),
             ErrorMessageResourceName = "StringFormatError")]
         public string OrderId { get; }
     }
